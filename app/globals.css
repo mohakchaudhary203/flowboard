@@ -1,0 +1,61 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Sora", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c7cad0 transparent;
+}
+
+body {
+  background-color: #F2F3F5;
+  color: #14171A;
+}
+
+/* Dot-grid texture behind column headers, evoking a physical pegboard */
+.pegboard-header {
+  background-image: radial-gradient(rgba(20, 23, 26, 0.14) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+.task-card {
+  cursor: grab;
+}
+.task-card:active {
+  cursor: grabbing;
+}
+.task-card.dragging {
+  opacity: 0.4;
+}
+
+.column-drop-target {
+  outline: 2px dashed #5B5BD6;
+  outline-offset: -4px;
+  background-color: rgba(91, 91, 214, 0.05);
+}
+
+::selection {
+  background: #5B5BD6;
+  color: #FFFFFF;
+}
+
+:focus-visible {
+  outline: 2px solid #5B5BD6;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
